@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مساحتي</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F8FA;--card:#fff;--ink:#111827;--mute:#6B7280;--line:#E5E7EB;--acc:#2563EB;--acct:#EAF1FF;--ok:#16A34A;--okt:#E7F6EC;--bad:#DC2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0B0F17;--card:#141A25;--ink:#F3F4F6;--mute:#9CA3AF;--line:#242C3A;--acc:#6EA0FF;--acct:#16223A;--ok:#4ADE80;--okt:#12301F;--bad:#F87171;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;font-size:16px;line-height:1.7}
+.wrap{max-width:560px;margin:0 auto;padding:16px 24px 110px}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:.9rem;margin-bottom:18px}
+.top b{color:var(--ink);font-size:1rem}
+h1{font-size:1.75rem;font-weight:700;margin:0;line-height:1.4;display:flex;justify-content:space-between;align-items:baseline}
+h1 small{font-size:.9rem;font-weight:500;color:var(--acc)}
+.sub{color:var(--mute);margin:2px 0 18px;font-size:.95rem}
+section{display:none}
+section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.pad{padding:4px 16px}
+.form{display:flex;gap:8px;margin-bottom:16px}
+input[type=text],input[type=number],textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0;width:100%}
+input::placeholder,textarea::placeholder{color:var(--mute)}
+input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:0;border-color:var(--acc)}
+.btn{border:0;background:var(--acc);color:#fff;font:inherit;font-weight:700;border-radius:12px;padding:0 22px;cursor:pointer;white-space:nowrap}
+:root .btn{color:#fff}
+@media (prefers-color-scheme:dark){.btn{color:#0B0F17}}
+.btn.full{width:100%;padding:13px}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.grow{flex:1;min-width:0}
+.del{background:none;border:0;color:var(--mute);font:inherit;font-size:.85rem;cursor:pointer;padding:4px 6px}
+.del:hover{color:var(--bad)}
+.row.done .grow{color:var(--mute);text-decoration:line-through}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--mute);margin:0;flex:none;cursor:pointer;display:grid;place-content:center}
+input[type=checkbox]:checked{background:var(--ok);border-color:var(--ok)}
+input[type=checkbox]:checked::after{content:"✓";color:#fff;font-size:.8rem;font-weight:700}
+.empty{color:var(--mute);text-align:center;padding:30px 10px}
+.status{font-size:.85rem;color:var(--mute)}
+.status b{color:var(--ok);font-weight:500}
+.tog{border:1.5px solid var(--acc);background:none;color:var(--acc);font:inherit;font-weight:700;border-radius:10px;padding:7px 18px;cursor:pointer;white-space:nowrap}
+.tog.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.sums{display:grid;grid-template-columns:1.3fr 1fr 1fr;margin-bottom:16px}
+.sums div{padding:14px 16px}
+.sums div+div{border-right:1px solid var(--line)}
+.sums span{display:block;color:var(--mute);font-size:.82rem}
+.sums b{display:block;font-size:1.2rem;direction:ltr;text-align:right}
+.sums .main b{font-size:1.45rem}
+.in{color:var(--ok)}.out{color:var(--bad)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--line);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg.three{grid-template-columns:repeat(3,1fr)}
+.sums.two{grid-template-columns:1fr 1fr}
+.seg button{border:0;background:none;color:var(--mute);font:inherit;font-weight:500;padding:9px;border-radius:10px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 130px;gap:8px;margin-bottom:10px}
+.amt{font-weight:700;direction:ltr}
+.mform{margin-bottom:18px}
+small.d{display:block;color:var(--mute);font-size:.8rem}
+textarea{min-height:48vh;resize:vertical;line-height:1.9;border-radius:14px}
+.foot{text-align:center;color:var(--mute);font-size:.8rem;margin-top:26px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:10}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--mute);font:inherit;font-size:.78rem;padding:6px 0;cursor:pointer;border-radius:10px}
+.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-selected="true"]{color:var(--acc);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><b>مساحتي</b><span id="date"></span></div>
+
+<section id="tasks" class="on">
+<h1>المهام</h1>
+<p class="sub">اكتب المهمة ثم اضغط «إضافة مهمة». اضغط الدائرة عند الانتهاء منها.</p>
+<div class="card sums"><div class="main"><span>المتبقية</span><b id="tLeft">٠</b></div><div><span>المنجزة</span><b class="in" id="tDone">٠</b></div><div><span>الإجمالي</span><b id="tAll">٠</b></div></div>
+<div class="mform">
+<input type="text" id="tIn" placeholder="مثال: الاتصال بالطبيب" aria-label="مهمة جديدة" style="margin-bottom:10px">
+<button class="btn full" id="tAdd">إضافة مهمة</button>
+</div>
+<div class="seg three" id="tSeg"><button data-f="all" class="on">الكل</button><button data-f="open">المتبقية</button><button data-f="done">المنجزة</button></div>
+<div class="card pad" id="tList"></div>
+</section>
+
+<section id="habits">
+<h1>العادات</h1>
+<p class="sub">أشياء تريد فعلها كل يوم. اكتب العادة ثم اضغط «إضافة عادة». اضغط الدائرة عند تنفيذها، وتبدأ كل يوم من جديد.</p>
+<div class="card sums"><div class="main"><span>المتبقية اليوم</span><b id="hLeft">٠</b></div><div><span>المنجزة</span><b class="in" id="hDone">٠</b></div><div><span>الإجمالي</span><b id="hAll">٠</b></div></div>
+<div class="mform">
+<input type="text" id="hIn" placeholder="مثال: المشي ٣٠ دقيقة" aria-label="عادة جديدة" style="margin-bottom:10px">
+<button class="btn full" id="hAdd">إضافة عادة</button>
+</div>
+<div class="seg three" id="hSeg"><button data-f="all" class="on">الكل</button><button data-f="open">المتبقية</button><button data-f="done">المنجزة</button></div>
+<div class="card pad" id="hList"></div>
+</section>
+
+<section id="money">
+<h1>الميزانية <small id="mMonth"></small></h1>
+<p class="sub">سجّل ما تكسبه وما تصرفه لتعرف رصيد هذا الشهر.</p>
+<div class="card sums"><div class="main"><span>الرصيد</span><b id="bal">٠</b></div><div><span>الدخل</span><b class="in" id="mIn">٠</b></div><div><span>المصروف</span><b class="out" id="mOut">٠</b></div></div>
+<div class="mform">
+<div class="seg" id="seg"><button data-k="out" class="on">مصروف</button><button data-k="in">دخل</button></div>
+<div class="two"><input type="text" id="mDesc" placeholder="الوصف، مثال: قهوة" aria-label="الوصف"><input type="number" id="mAmt" placeholder="المبلغ" inputmode="decimal" aria-label="المبلغ"></div>
+<button class="btn full" id="mAdd">إضافة مصروف</button>
+</div>
+<div class="card pad" id="mList"></div>
+</section>
+
+<section id="notes">
+<h1>ملاحظات</h1>
+<p class="sub">اكتب أي شيء تريد تذكره. يُحفظ تلقائياً أثناء الكتابة.</p>
+<div class="card sums two"><div class="main"><span>عدد الكلمات</span><b id="nWc">٠</b></div><div><span>الحالة</span><b id="nSt" style="font-size:1rem;direction:rtl">محفوظة</b></div></div>
+<textarea id="nTxt" placeholder="ابدأ الكتابة هنا" aria-label="ملاحظات"></textarea>
+</section>
+
+<p class="foot">تُحفظ بياناتك على هذا الجهاز فقط.</p>
+</div>
+
+<nav class="tabs" role="tablist">
+<button role="tab" data-t="tasks" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>المهام</button>
+<button role="tab" data-t="habits" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>العادات</button>
+<button role="tab" data-t="money" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14" r="1"/></svg>الميزانية</button>
+<button role="tab" data-t="notes" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>ملاحظات</button>
+</nav>
+
+<script>
+(function(){
+var K='myspace:v1',S={tasks:[],habits:[],money:[],notes:''};
+try{var r=localStorage.getItem(K);if(r){var p=JSON.parse(r);if(p&&typeof p==='object')S=Object.assign(S,p)}}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function dk(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x}
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function num(n){return Number(n).toLocaleString('ar-EG')}
+function fmt(n){return (Math.round(n*100)/100).toLocaleString('ar-EG')}
+function dayN(n){return n===1?'يوم واحد':n===2?'يومان':n<=10?num(n)+' أيام':num(n)+' يوماً'}
+var now,today,mon,mk='out';
+
+function head(){now=new Date();today=dk(now);mon=today.slice(0,7);
+ $('date').textContent=now.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+ $('mMonth').textContent=now.toLocaleDateString('ar-EG',{month:'long',year:'numeric'});}
+head();
+
+var tf='all';
+function renderTasks(){
+ var l=$('tList'),done=S.tasks.filter(function(x){return x.done}).length,left=S.tasks.length-done;
+ $('tLeft').textContent=num(left);$('tDone').textContent=num(done);$('tAll').textContent=num(S.tasks.length);
+ var t=S.tasks.filter(function(x){return tf==='all'||(tf==='done'?x.done:!x.done)}).sort(function(a,b){return a.done-b.done});
+ if(!t.length){l.innerHTML='<div class="empty">'+(!S.tasks.length?'لا توجد مهام بعد.<br>اكتب أول مهمة في الأعلى.':tf==='done'?'لا توجد مهام منجزة بعد.':'لا توجد مهام متبقية. أحسنت!')+'</div>';return}
+ l.innerHTML=t.map(function(x){return '<div class="row'+(x.done?' done':'')+'"><input type="checkbox" data-id="'+x.id+'" id="c'+x.id+'" aria-label="إنجاز"'+(x.done?' checked':'')+'><label class="grow" for="c'+x.id+'">'+esc(x.t)+'</label><button class="del" data-del="'+x.id+'">حذف</button></div>'}).join('');
+}
+function streak(hb){var n=0,d=new Date();if(!hb.days[dk(d)])d.setDate(d.getDate()-1);while(hb.days[dk(d)]){n++;d.setDate(d.getDate()-1)}return n}
+var hf='all';
+function renderHabits(){
+ var l=$('hList'),dn=S.habits.filter(function(x){return x.days[today]}).length;
+ $('hLeft').textContent=num(S.habits.length-dn);$('hDone').textContent=num(dn);$('hAll').textContent=num(S.habits.length);
+ var t=S.habits.filter(function(x){return hf==='all'||(hf==='done'?x.days[today]:!x.days[today])}).sort(function(a,b){return (a.days[today]?1:0)-(b.days[today]?1:0)});
+ if(!t.length){l.innerHTML='<div class="empty">'+(!S.habits.length?'لا توجد عادات بعد.<br>اكتب أول عادة في الأعلى.':hf==='done'?'لم تنجز أي عادة اليوم بعد.':'أنجزت كل عادات اليوم. أحسنت!')+'</div>';return}
+ l.innerHTML=t.map(function(hb){
+  var d=!!hb.days[today],st=streak(hb);
+  return '<div class="row"><input type="checkbox" data-h="'+hb.id+'" id="h'+hb.id+'" aria-label="إنجاز"'+(d?' checked':'')+'><label class="grow" for="h'+hb.id+'"><div>'+esc(hb.t)+'</div><div class="status">'+(d?'<b>أنجزتها اليوم</b>':'لم تُنجز اليوم')+(st?'، سلسلة '+dayN(st):'')+'</div></label><button class="del" data-hdel="'+hb.id+'">حذف</button></div>'}).join('');
+}
+function renderMoney(){
+ var ms=S.money.filter(function(m){return m.d.slice(0,7)===mon}),i=0,o=0;
+ ms.forEach(function(m){if(m.k==='in')i+=m.a;else o+=m.a});
+ var b=i-o;$('bal').textContent=fmt(b);$('bal').className=b<0?'out':'';
+ $('mIn').textContent=fmt(i);$('mOut').textContent=fmt(o);
+ var l=$('mList');ms=ms.slice().reverse();
+ if(!ms.length){l.innerHTML='<div class="empty">لا توجد حركات هذا الشهر.</div>';return}
+ l.innerHTML=ms.map(function(m){return '<div class="row"><div class="grow">'+esc(m.t)+'<small class="d">'+new Date(m.d+'T12:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long'})+'</small></div><span class="amt '+m.k+'">'+(m.k==='in'?'+':'−')+fmt(m.a)+'</span><button class="del" data-mdel="'+m.id+'">حذف</button></div>'}).join('');
+}
+function all(){renderTasks();renderHabits();renderMoney()}
+
+$('tAdd').onclick=function(){var v=$('tIn').value.trim();if(!v){$('tIn').focus();return}S.tasks.push({id:id(),t:v,done:false});$('tIn').value='';save();all()};
+$('tIn').onkeydown=function(e){if(e.key==='Enter')$('tAdd').click()};
+$('tList').onclick=function(e){
+ var c=e.target.getAttribute('data-id'),d=e.target.getAttribute('data-del');
+ if(c){S.tasks.forEach(function(x){if(x.id===c)x.done=e.target.checked});save();all()}
+ if(d){S.tasks=S.tasks.filter(function(x){return x.id!==d});save();all()}
+};
+$('tSeg').onclick=function(e){var b=e.target.closest('button');if(!b)return;tf=b.getAttribute('data-f');this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});renderTasks()};
+$('hAdd').onclick=function(){var v=$('hIn').value.trim();if(!v){$('hIn').focus();return}S.habits.push({id:id(),t:v,days:{}});$('hIn').value='';save();all()};
+$('hIn').onkeydown=function(e){if(e.key==='Enter')$('hAdd').click()};
+$('hList').onclick=function(e){
+ var t=e.target,hid=t.getAttribute('data-h'),del=t.getAttribute('data-hdel');
+ if(hid){S.habits.forEach(function(x){if(x.id===hid){if(t.checked)x.days[today]=1;else delete x.days[today]}});save();all()}
+ if(del){S.habits=S.habits.filter(function(x){return x.id!==del});save();all()}
+};
+$('hSeg').onclick=function(e){var b=e.target.closest('button');if(!b)return;hf=b.getAttribute('data-f');this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});renderHabits()};
+$('seg').onclick=function(e){var b=e.target.closest('button');if(!b)return;mk=b.getAttribute('data-k');$('mAdd').textContent=mk==='in'?'إضافة دخل':'إضافة مصروف';this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)})};
+$('mAdd').onclick=function(){
+ var a=parseFloat($('mAmt').value),t=$('mDesc').value.trim();
+ if(!(a>0)){$('mAmt').focus();return}
+ S.money.push({id:id(),t:t||(mk==='in'?'دخل':'مصروف'),a:a,k:mk,d:today});
+ $('mAmt').value='';$('mDesc').value='';save();all()};
+$('mList').onclick=function(e){var d=e.target.getAttribute('data-mdel');if(d){S.money=S.money.filter(function(x){return x.id!==d});save();all()}};
+
+function wc(){var t=(S.notes||'').trim();$('nWc').textContent=num(t?t.split(/\s+/).length:0)}
+$('nTxt').value=S.notes||'';wc();
+var nt;$('nTxt').oninput=function(){S.notes=this.value;wc();$('nSt').textContent='جارٍ الحفظ';clearTimeout(nt);nt=setTimeout(function(){save();$('nSt').textContent='تم الحفظ'},400)};
+
+var tabs=document.querySelectorAll('.tabs button'),names=['tasks','habits','money','notes'];
+function show(n){tabs.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-t')===n)});document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===n)});if(location.hash!=='#'+n)history.replaceState(null,'','#'+n);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.onclick=function(){show(b.getAttribute('data-t'))}});
+var hs=location.hash.slice(1);if(names.indexOf(hs)>-1)show(hs);
+addEventListener('hashchange',function(){var x=location.hash.slice(1);if(names.indexOf(x)>-1)show(x)});
+
+var last=today;
+function tick(){if(dk(new Date())!==last){head();last=today;all()}}
+setInterval(tick,30000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});
+addEventListener('focus',tick);
+all();
+})();
+</script>
+</body>
+</html>
